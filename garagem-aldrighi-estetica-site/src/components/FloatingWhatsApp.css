@@ -9,7 +9,7 @@
   height: 56px;
   padding: 0 16px;
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
   font-weight: 600;
   opacity: 0;
@@ -29,7 +29,7 @@
 
 @media (hover: hover) {
   .fab:hover {
-    background: var(--accent-strong);
+    background: var(--accent-fill-hover);
   }
 }
 

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Clock, Info, Trash } from '@phosphor-icons/react'
-import { portes, servicos } from '../data/site'
+import { portes, servicos, ambientes } from '../data/site'
 import { useQuote } from '../context/QuoteContext'
 import { waLink } from '../lib/whatsapp'
 import { horas, moeda, mult } from '../lib/format'
 import { gsap } from '../lib/gsap'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 import { useReveal } from '../hooks/useReveal'
+import { Ambient } from './Ambient'
 import './Quote.css'
 
 /** Valor que corre até o novo total. */
@@ -66,6 +67,7 @@ export function Quote() {
 
   return (
     <section id="orcamento" className="section quote" ref={ref} aria-labelledby="orcamento-title">
+      <Ambient foto={ambientes.orcamento} />
       <div className="container">
         <header className="section-head">
           <h2 id="orcamento-title" className="section-title display" data-reveal="lines">

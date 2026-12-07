@@ -44,6 +44,10 @@ export interface Pacote {
   preco: number
   chamada: string
   itens: string[]
+  /** tempo do carro no box, em texto */
+  tempo: string
+  /** para quem o pacote faz sentido */
+  ideal: string
   destaque?: boolean
   foto: Foto
 }
@@ -71,10 +75,13 @@ export const negocio = {
   whatsapp: '5519974147787',
   telefone: '(19) 97414-7787',
   telefoneLink: '+5519974147787',
-  /** endereço completo: preencher quando o cliente informar */
-  endereco: 'Jaguariúna - SP',
-  mapaQuery: 'Garagem Aldrighi Estética Automotiva, Jaguariúna - SP',
-  instagram: '', // ex.: 'https://instagram.com/garagemaldrighi'
+  endereco: 'Rua Francisco Corrêa Viana, 318',
+  bairro: 'Boa Vista',
+  cep: '13914-470',
+  mapaQuery: 'Garagem Aldrighi Estética Automotiva, Rua Francisco Corrêa Viana, 318 - Boa Vista, Jaguariúna - SP, 13914-470',
+  instagram: 'https://www.instagram.com/garagem_aldrighi/',
+  /** nota do Google Maps: conferir de tempos em tempos (consultada em dez/2026) */
+  avaliacao: { nota: 4.6, total: 22 },
   garantiaMeses: 3,
   fuso: 'America/Sao_Paulo',
   horarios: [
@@ -247,6 +254,8 @@ export const pacotes: Pacote[] = [
     preco: 150,
     chamada: 'O cuidado de toda semana.',
     itens: ['Lavagem detalhada', 'Aspiração interna', 'Acabamento dos pneus'],
+    tempo: 'cerca de 2 h',
+    ideal: 'Para manter o carro em dia entre um cuidado completo e outro.',
     foto: f('lavagem-porsche-azul', 'Lavagem manual da traseira de um esportivo azul', 'center 60%'),
   },
   {
@@ -255,6 +264,8 @@ export const pacotes: Pacote[] = [
     preco: 480,
     chamada: 'Por dentro e por fora, no mesmo dia.',
     itens: ['Lavagem detalhada', 'Higienização interna completa', 'Proteção com cera', 'Revisão de acabamento sob luz'],
+    tempo: 'o dia todo',
+    ideal: 'Para quem quer o carro inteiro renovado de uma vez.',
     destaque: true,
     foto: f('interior-bancos-pretos', 'Interior de couro preto com costura em losango, higienizado', 'center 55%'),
   },
@@ -264,6 +275,8 @@ export const pacotes: Pacote[] = [
     preco: 1590,
     chamada: 'Um novo nível de brilho.',
     itens: ['Polimento técnico', 'Vitrificação de pintura', 'Higienização interna'],
+    tempo: '2 a 3 dias',
+    ideal: 'Para pintura com riscos e para quem quer proteção de longo prazo.',
     foto: f('polimento-politriz', 'Politriz orbital polindo o capô de um carro azul', 'center 50%'),
   },
 ]
@@ -305,6 +318,13 @@ export const galeria: (Foto & { legenda: string })[] = [
   { ...f('picape-garagem', 'Picape cinza no estacionamento coberto', 'center 60%'), legenda: 'Picapes e SUVs' },
   { ...f('lavagem-espuma-mercedes', 'Carro preto coberto de espuma', 'center 50%'), legenda: 'Pré-lavagem' },
 ]
+
+/** Fotos de ambiente (fundo escuro do topo das seções sem foto própria). */
+export const ambientes = {
+  pacotes: f('carro-preto-garagem', '', 'center 22%'),
+  orcamento: f('lavagem-espuma-roda', '', '65% 45%'),
+  contato: f('picape-garagem', '', 'center 28%'),
+}
 
 export const finalCta = {
   foto: f('lavagem-espuma-roda', 'Roda de esportivo preto coberta de espuma no box', 'center 55%'),

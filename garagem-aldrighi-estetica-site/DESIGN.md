@@ -22,16 +22,16 @@
 ## Aesthetic
 
 - Direction: "Estúdio noturno", o box de detalhamento à noite, sob luz de LED
-- Defining trait: tudo é escuro até a luz passar; a luz (cor de destaque âmbar) aparece só onde há ação ou informação importante
+- Defining trait: tudo é escuro até a luz passar; a luz (o roxo da marca) aparece só onde há ação ou informação importante
 - Signature move: **luz de inspeção** no hero. O cursor (ou o dedo, no celular) vira a lâmpada que o detalhista usa para achar riscos: dentro do círculo, a pintura aparece com brilho e contraste reais; fora dele, a foto fica fosca. Sem ponteiro, a luz percorre o carro sozinha num caminho lento.
-- Graphic device: o "filete de LED", uma linha âmbar de 2px usada como barra de progresso da página, sublinhado ativo e divisor de seção
+- Graphic device: o "filete de LED", uma linha lilás de 2px usada como barra de progresso da página, sublinhado ativo e divisor de seção
 
 ## Typography
 
 - Display: Archivo Variable (wdth 62-125, wght 100-900) | source: Google Fonts via @fontsource | license: OFL. Usada **expandida** (font-stretch 118%), peso 760, em caixa normal (frase), tracking -0.025em. É o tipo largo das marcas automotivas
 - Body: Hanken Grotesk Variable | Google Fonts via @fontsource | OFL. Também faz os números (preços, tempos, multiplicadores) com `tnum` (algarismos tabulares)
 - Sem fonte monoespaçada e sem rótulos em caixa alta espaçada. Os dois davam "cara de IA" e foram removidos na revisão de 2026-12-07
-- Caixa alta só na marca (logo do cliente: GARAGEM em off-white, ALDRIGHI em laranja #FFA94D, Archivo expandida 800; "ESTÉTICA AUTOMOTIVA" espaçada embaixo). Ícone (conceito B): selo redondo laranja com anel fino, "GA" em grafite #161616 (contorno da Archivo expandida 800), sorriso de reflexo e brilho. No favicon (16-32 px) fica só o "GA" no círculo
+- Caixa alta só na marca (logo do cliente: GARAGEM em off-white, ALDRIGHI em lilás (--accent), Archivo expandida 800; "ESTÉTICA AUTOMOTIVA" espaçada embaixo). Ícone (conceito B): selo redondo roxo #6530D1 com anel fino, "GA" em off-white #F2F2F2 (contorno da Archivo expandida 800), sorriso de reflexo e brilho. No favicon (16-32 px) fica só o "GA" no círculo
 - Scale: ratio ~1.333, base 16px
 
 | step    | size                          | line-height | use                    |
@@ -45,12 +45,12 @@
 | body    | 16px                          | 1.6         | texto                  |
 | label   | 13px, peso 500                | 1.4         | rótulos e metadados    |
 
-- Títulos de seção numa cor só. O âmbar aparece só no "estúdio" do hero e em estado e ação (CTA, selecionado, preço em destaque)
+- Títulos de seção numa cor só. O roxo/lilás aparece só no "estúdio" do hero e em estado e ação (CTA, selecionado, preço em destaque)
 
 ## Color
 
-- Strategy: o grafite neutro é o fundo do estúdio, e o âmbar faz o papel da luz de sódio ou do LED de inspeção quente. O âmbar se destaca do azul do concorrente e fica longe da faixa índigo/violeta. O sinal de cor fica reservado para ação (CTA), estado (selecionado, aberto agora) e o filete de LED.
-- Distribution: 70 grafite / 22 off-white e fotografia / 8 âmbar
+- Strategy: o grafite neutro é o fundo do estúdio, e o roxo vem da logo que o cliente já usa no Instagram (núcleo #6530D1, oklch 0.48 0.21 291). Violeta é a faixa mais batida de UI gerada por IA, mas aqui é a identidade real do cliente, então fica. O que evita o clichê: nada de gradiente, roxo só em ação e estado, fundo grafite neutro e off-white sem bege. O roxo da marca é escuro demais para texto no grafite, então há dois papéis: `--accent-fill` (oklch 0.52 0.207 291.6) para botões, selos, check e o botão do WhatsApp, com texto branco (contraste 5.8:1), e `--accent` (lilás oklch 0.76 0.135 292, 8.8:1 no fundo) para texto de destaque, filetes de 2px e anel de foco. Na seção papel: `--accent-on-paper` oklch(0.47 0.2 291.6), 6.3:1.
+- Distribution: 70 grafite / 22 off-white e fotografia / 8 roxo
 - Palette (role -> OKLCH | hex aprox.):
   - bg: oklch(0.155 0.006 255) | #0b0e11
   - bg-deep: oklch(0.12 0.005 255) | #07090b
@@ -84,9 +84,9 @@
 
 ## Components and states
 
-- Button hierarchy: primary (fundo âmbar, texto escuro) para o WhatsApp e ações finais; secondary (borda 1px off-white e texto claro); tertiary (texto com sublinhado de LED). Estados: hover clareia o fundo (accent-strong) e move a seta 3px; active scale(0.97); focus anel de 2px âmbar com 3px de offset via box-shadow; disabled com opacidade 0.4 e cursor not-allowed
+- Button hierarchy: primary (fundo roxo da marca, texto branco) para o WhatsApp e ações finais; secondary (borda 1px off-white e texto claro); tertiary (texto com sublinhado de LED). Estados: hover clareia o fundo (accent-fill-hover) e move a seta 3px; active scale(0.97); focus anel de 2px lilás com 3px de offset via box-shadow; disabled com opacidade 0.4 e cursor not-allowed
 - Chips (filtros): pill, borda 1px; o selecionado usa fundo off-white e texto escuro, com aria-pressed
-- Selectable tiles (porte, serviços): borda 1px; o selecionado tem borda âmbar e um marcador de check (não depende só da cor), com role checkbox/radio
+- Selectable tiles (porte, serviços): borda 1px; o selecionado tem borda lilás e check roxo e um marcador de check (não depende só da cor), com role checkbox/radio
 - Inputs: só seleção, não há formulário de texto. A validação fica no simulador: "Escolha pelo menos um serviço" aparece inline, ao lado do botão desabilitado
 - Tables: as linhas do resumo do orçamento têm o texto alinhado à esquerda e os valores à direita, com tabular-nums e separador de 1px
 - Overlays: menu móvel (sheet de cima) e lightbox da galeria. Os dois prendem o foco, fecham com Esc e devolvem o foco ao gatilho
@@ -121,7 +121,7 @@
 ## Dark mode
 
 - O site é dark nativo. Base bg L 0.155 (sem preto puro); fg off-white L 0.955; elevação por luminosidade (bg 0.155, surface 0.2, surface-2 0.245); bordas mais claras que a superfície
-- A seção "papel" (clara) é uma inversão desenhada, não automática: ink sobre paper, com o mesmo âmbar escurecido para oklch(0.55 0.13 60) para passar 4.5:1
+- A seção "papel" (clara) é uma inversão desenhada, não automática: ink sobre paper, com o roxo escurecido para oklch(0.47 0.2 291.6), 6.3:1
 
 ## Accessibility
 
@@ -129,7 +129,7 @@
 - Focus: visível em tudo e não fica escondido pelo header fixo (scroll-padding-top 96px)
 - Keyboard: comparador usa input range; galeria e menu com Esc; catálogo com botões expansíveis (aria-expanded)
 - Targets: >= 44px nos controles principais, >= 32px nos chips
-- Color independence: seleção usa marcador de check e texto, não só a borda âmbar
+- Color independence: seleção usa marcador de check e texto, não só a borda colorida
 - Reduced motion: respeitado (ver Motion)
 - Skip link "Ir para o conteúdo"
 
@@ -151,11 +151,15 @@ Ver `src/styles/tokens.css`. Adapter: plain CSS custom properties.
   4. O texto do card de garantia no celular ficava sobre a espuma clara. Correção: no mobile, scrim de baixo para cima
   5. Os gatilhos do ScrollTrigger ficavam desatualizados quando o catálogo mudava a altura da página. Correção: ResizeObserver no `<main>` com refresh debounced
 - Tells verificados e aceitos de propósito: numeração 01-04 só em "como funciona" (sequência real); pill só em chips, status e no botão flutuante; o blur do header resolve leitura sobre foto; o brilho radial existe só dentro da lente da luz de inspeção (é a própria luz, não decoração de fundo)
-- Gate de acessibilidade: foco visível com anel âmbar, tablist com setas, comparador via input range, lightbox e menu com Esc e foco devolvido, alvos >= 40px, reduced motion respeitado, sem overflow horizontal, sem erros de console
+- Gate de acessibilidade: foco visível com anel lilás, tablist com setas, comparador via input range, lightbox e menu com Esc e foco devolvido, alvos >= 40px, reduced motion respeitado, sem overflow horizontal, sem erros de console
 - Assinatura presente: a luz de inspeção no hero
 
 ## Changelog
 
+- 2026-12-07: Contato reorganizado. Título, status e "Chamar no WhatsApp" ficam numa faixa só no topo. Embaixo, horários + contatos (5fr) e mapa (7fr) têm a mesma altura (mín. 440px), sem vão e sem o mapa esticado. No celular, o mapa tem 280px. Seção caiu de ~1040px para ~900px no desktop. Zoom do mapa fixo em 16.
+- 2026-12-07: Contato com o endereço completo (Rua Francisco Corrêa Viana, 318 · Boa Vista · CEP 13914-470), Instagram real e a nota do Google (4,6 · 22 avaliações) na legenda do mapa, com estrela no `--accent` e link para o Maps. JSON-LD ganha `streetAddress`, `postalCode` e `sameAs`; não usa `aggregateRating`, porque o Google ignora nota autodeclarada de LocalBusiness.
+- 2026-12-07: fundos vazios (pedido do cliente). (1) `--section-y` cai de clamp(88px…160px) para clamp(64px…104px): as faixas pretas entre seções somavam até 350px. (2) Novo device "luz do box" (`Ambient`): foto escura do próprio estúdio atrás do topo de Pacotes, Orçamento e Contato, que se dissolve no grafite (máscara para baixo, lado do título escurecido, parallax leve que respeita reduced motion). Só nessas três seções, porque as outras já têm fotografia. (3) Pacotes: cartões com a mesma altura; cada um ganha "Tempo no box" e "para quem é", e nos laterais a foto absorve a sobra de altura em vez de abrir um vão.
+- 2026-12-07: troca de cor para a identidade real do cliente: o roxo da logo do Instagram (@garagem_aldrighi) substitui o laranja/âmbar. Tokens novos: `--brand-violet`, `--brand-light`, `--accent-fill`, `--accent-fill-hover`. O selo GA virou roxo com o GA em off-white. Off-whites e papel deixam o tom bege (hue 85) e vão para um neutro levemente frio (hue 290). Contrastes conferidos (AA).
 - 2026-12-07: entra o logo oficial (conceito B, monograma GA; o A foi descartado). O ícone foi vetorizado a partir do PNG do cliente, com o "GA" tirado da própria Archivo. Aparece no cabeçalho e no rodapé; o favicon mostra só o "GA"; há também PNGs 180/512. O acento passa para o laranja exato da marca, `oklch(0.803 0.146 64.6)` = #FFA94D. Novos tokens: `--brand-orange` e `--brand-graphite`. O laranja escuro da versão clara (#C8640F) fica restrito ao logo, porque não passa em contraste AA como texto pequeno no papel.
 - 2026-12-07: Lavagem trocou o hatch (contorno à mão, com erros de borda) por um esportivo prata de perfil reto num box claro. A máscara do carro sai do GrabCut (OpenCV), guiado por um contorno aproximado; rodas medidas como círculos. Sujeira em camadas por região: verniz sem brilho, poeira fina, barro na soleira e atrás das rodas, névoa de respingos finos, escorridos, gotas secas no vidro, pó de freio no aro e o mesmo sujo espelhado no reflexo do piso. Fora do carro, a imagem é idêntica ao depois.
 - 2026-12-07: regra para os "antes" simulados: só muda o que estaria sujo ou estragado; todo o resto do quadro fica pixel a pixel igual ao "depois", senão as linhas não continuam na divisória e parece desalinhado. Lavagem: sujeira presa à pintura (nada na sombra nem no chão), pneus e aros em elipses medidas na foto. Faróis: troca da foto noturna acesa por farol apagado de dia; dentro da lente, amarelado mais forte no topo, névoa leitosa, craquelado fino quase horizontal e verniz descascando.

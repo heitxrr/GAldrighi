@@ -1,0 +1,46 @@
+/* Fundo ambiente das seções sem foto própria (Pacotes, Orçamento, Contato). */
+.ambient {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 860px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* some para baixo e escurece nas bordas: nunca cria uma "caixa" visível */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.75) 40%, transparent 100%);
+}
+
+.ambient img {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  opacity: 0.55;
+  filter: grayscale(0.25) brightness(0.7) contrast(1.1);
+}
+
+/* lado do título mais escuro, para o texto nunca brigar com a foto */
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--bg) 92%, transparent) 0%, color-mix(in oklab, var(--bg) 50%, transparent) 40%, color-mix(in oklab, var(--bg) 10%, transparent) 100%),
+    linear-gradient(to bottom, color-mix(in oklab, var(--bg) 35%, transparent), transparent 30%);
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 959px) {
+  .ambient {
+    height: min(100%, 620px);
+  }
+  .ambient img {
+    opacity: 0.42;
+  }
+}

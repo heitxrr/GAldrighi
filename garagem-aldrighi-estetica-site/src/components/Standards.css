@@ -95,7 +95,7 @@
 
 .std-copy p {
   max-width: 40ch;
-  color: oklch(0.88 0.008 85);
+  color: oklch(0.88 0.006 290);
 }
 
 .std-foot {

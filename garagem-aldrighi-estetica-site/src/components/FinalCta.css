@@ -36,7 +36,7 @@
 .final-text {
   max-width: 44ch;
   font-size: var(--text-lead);
-  color: oklch(0.86 0.008 85);
+  color: oklch(0.86 0.006 290);
 }
 
 .final-actions {

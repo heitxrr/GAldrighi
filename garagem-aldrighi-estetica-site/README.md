@@ -31,7 +31,7 @@ Se o endereço mudar (domínio próprio), atualize as URLs absolutas no `index.h
 - [ ] Confirmar a tabela de preços com o cliente. Os valores vieram do protótipo anterior, que os marcava como ilustrativos.
 - [ ] Trocar as fotos provisórias (Unsplash) pelas fotos reais do estúdio, com o mesmo nome de arquivo nos tamanhos 800 e 1600 px. Depois, apagar `creditosFotos` em `site.ts`.
 - [ ] Antes e depois: hoje o "antes" é simulado (arquivos `*-antes-800.webp` e `*-antes-1600.webp` em `public/fotos`). Com fotos reais do mesmo ângulo, substitua esses arquivos e mude `comparacoesSimuladas` para `false` em `site.ts`. Isso remove o aviso de simulação.
-- [ ] Preencher o endereço completo e o Instagram em `site.ts`.
+- [x] Endereço completo, Instagram e nota do Google em `site.ts` (conferir a nota de tempos em tempos).
 - [x] Logo oficial (conceito B, monograma GA) aplicado: ícone vetorizado em `public/brand/icone.svg` e no componente `src/components/Wordmark.tsx`, favicon só com o "GA" em `public/brand/favicon.svg`, PNGs 180/512 para iPhone e buscadores. Se o designer mandar os SVGs originais, basta trocar esses arquivos.
 
 ## Regra de negócio do orçamento

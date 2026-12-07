@@ -1,11 +1,12 @@
 import { useRef } from 'react'
-import { ArrowUpRight, Check } from '@phosphor-icons/react'
-import { mensagens, pacotes } from '../data/site'
+import { ArrowUpRight, Check, Clock } from '@phosphor-icons/react'
+import { mensagens, pacotes, ambientes } from '../data/site'
 import { useQuote } from '../context/QuoteContext'
 import { waLink } from '../lib/whatsapp'
 import { moeda } from '../lib/format'
 import { srcSet } from '../lib/img'
 import { useReveal } from '../hooks/useReveal'
+import { Ambient } from './Ambient'
 import './Packages.css'
 
 export function Packages() {
@@ -15,6 +16,7 @@ export function Packages() {
 
   return (
     <section id="pacotes" className="section packages" ref={ref} aria-labelledby="pacotes-title">
+      <Ambient foto={ambientes.pacotes} />
       <div className="container">
         <header className="section-head">
           <h2 id="pacotes-title" className="section-title display" data-reveal="lines">
@@ -65,6 +67,16 @@ export function Packages() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="pk-meta">
+                  <p className="pk-tempo">
+                    <Clock size={16} weight="light" aria-hidden="true" />
+                    <span>
+                      Tempo no box: <strong>{p.tempo}</strong>
+                    </span>
+                  </p>
+                  <p className="pk-ideal">{p.ideal}</p>
+                </div>
 
                 <a
                   className={`btn btn-block ${p.destaque ? 'btn-primary' : ''}`}

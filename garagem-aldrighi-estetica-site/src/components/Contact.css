@@ -2,24 +2,56 @@
   background: var(--bg);
 }
 
-.contact-grid {
+.contact-layout {
   display: grid;
   gap: var(--s-12);
 }
 
-@media (min-width: 960px) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(40px, 5vw, 96px);
-    align-items: stretch;
-  }
+.contact-head {
+  display: grid;
+  gap: var(--s-6);
+  justify-items: start;
+}
+
+.contact-head-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-grid {
+  display: grid;
+  gap: var(--s-12);
 }
 
 .contact-info {
   display: grid;
   gap: var(--s-8);
   align-content: start;
-  justify-items: start;
+}
+
+/* desktop: título e ação numa faixa só; embaixo, informações e mapa com a mesma altura */
+@media (min-width: 960px) {
+  .contact-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 96px);
+    align-items: stretch;
+  }
+
+  .contact-map {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .contact-map iframe {
+    height: 100%;
+    min-height: 440px;
+  }
 }
 
 .contact-status {
@@ -79,7 +111,7 @@
 .contact-hour.is-today dt .micro {
   padding: 3px 8px;
   border-radius: var(--r);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
 }
 
@@ -120,15 +152,15 @@
 .contact-map {
   position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   gap: 14px;
-  min-height: 420px;
+  margin: 0;
 }
 
+/* altura fixa: o mapa é apoio, não pode esticar a seção */
 .contact-map iframe {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 420px;
+  height: 280px;
   border: 1px solid var(--border);
   border-radius: var(--r);
   /* mapa no tom do estúdio */
@@ -141,4 +173,43 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+}
+
+.contact-address {
+  display: grid;
+  gap: 2px;
+}
+
+.contact-address .muted {
+  font-size: var(--text-small);
+}
+
+.contact-map figcaption {
+  flex-wrap: wrap;
+}
+
+.contact-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--text-small);
+  color: var(--fg);
+}
+
+.contact-rating > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.contact-rating strong {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .contact-rating:hover > span {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+  }
 }

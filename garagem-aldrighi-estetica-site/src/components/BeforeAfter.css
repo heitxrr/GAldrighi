@@ -223,7 +223,7 @@
   height: 48px;
   margin: -24px 0 0 -24px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
   transition: transform var(--d-fast) var(--ease-out);
 }
