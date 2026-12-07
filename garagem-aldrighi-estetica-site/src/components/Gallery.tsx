@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CaretLeft, CaretRight, X, ArrowsOut } from '@phosphor-icons/react'
 import { galeria } from '../data/site'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { useReveal } from '../hooks/useReveal'
 import './Gallery.css'
 
@@ -73,7 +73,7 @@ export function Gallery() {
               >
                 <img
                   className="photo"
-                  src={`${g.src}-800.webp`}
+                  src={fotoUrl(g.src, 800)}
                   srcSet={srcSet(g.src)}
                   sizes="(min-width: 960px) 30vw, 46vw"
                   alt={g.alt}
@@ -105,7 +105,7 @@ export function Gallery() {
       >
         {foto && (
           <figure className="lb-figure" key={aberta}>
-            <img src={`${foto.src}-1600.webp`} alt={foto.alt} style={{ objectPosition: foto.pos }} />
+            <img src={fotoUrl(foto.src, 1600)} alt={foto.alt} style={{ objectPosition: foto.pos }} />
             <figcaption>
               <span className="micro">{foto.legenda}</span>
               <span className="micro muted mono">

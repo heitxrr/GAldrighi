@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { ArrowUpRight, Phone } from '@phosphor-icons/react'
 import { finalCta, mensagens, negocio } from '../data/site'
 import { waLink } from '../lib/whatsapp'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { gsap, useGSAP } from '../lib/gsap'
 import { useReveal } from '../hooks/useReveal'
 import './FinalCta.css'
@@ -34,7 +34,7 @@ export function FinalCta() {
       <div className="final-bg" aria-hidden="true">
         <img
           className="photo"
-          src={`${finalCta.foto.src}-1600.webp`}
+          src={fotoUrl(finalCta.foto.src, 1600)}
           srcSet={srcSet(finalCta.foto.src)}
           sizes="100vw"
           alt=""

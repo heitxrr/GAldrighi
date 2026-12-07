@@ -82,7 +82,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 66%;
+  /* --hero-pos vem do ponto de foco marcado no painel (Sanity) */
+  object-position: var(--hero-pos, center 66%);
 }
 
 /* fora da luz: pintura fosca */
@@ -278,6 +279,6 @@
   }
   .hero-base,
   .hero-lit {
-    object-position: center 72%;
+    object-position: var(--hero-pos-r, center 72%);
   }
 }

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { ArrowUpRight, Flashlight, Drop, CalendarCheck, ShieldCheck } from '@phosphor-icons/react'
 import { diferenciais, mensagens } from '../data/site'
 import { waLink } from '../lib/whatsapp'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { gsap, useGSAP } from '../lib/gsap'
 import { useReveal } from '../hooks/useReveal'
 import './Standards.css'
@@ -64,7 +64,7 @@ export function Standards() {
             return (
               <li key={d.id} className={`std-tile std-${d.id}`} data-reveal="photo" data-parallax>
                 <img
-                  src={`${d.foto.src}-800.webp`}
+                  src={fotoUrl(d.foto.src, 800)}
                   srcSet={srcSet(d.foto.src)}
                   sizes="(min-width: 960px) 50vw, 92vw"
                   alt=""

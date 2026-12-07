@@ -17,6 +17,27 @@ Publicado na Vercel em https://garagem-aldrighi-estetica-site.vercel.app (projet
 
 Se o endereço mudar (domínio próprio), atualize as URLs absolutas no `index.html` (`og:image`, `og:url`, `canonical` e o `logo`/`url` do JSON-LD). Sem isso, a prévia do link no WhatsApp não aparece.
 
+## Painel de edição (Sanity, em teste)
+
+Pelo painel do Sanity (pasta `studio/`, projeto `e43jo4a0`, dataset público `production`) dá para editar:
+
+- horários;
+- serviços, com preço, tempo e etapas;
+- pacotes;
+- antes e depois;
+- perguntas frequentes;
+- todas as fotos: abertura, diferenciais, galeria, fundos e chamada final.
+
+Continuam só no `site.ts`: textos de abertura, textos dos diferenciais, passos, portes e multiplicadores, e os contatos.
+
+- **Ligar:** crie `.env.local` com `SANITY_PROJECT_ID=e43jo4a0` e `SANITY_DATASET=production`. Sem essas variáveis, o site usa só o `src/data/site.ts`.
+- **Como funciona:** o `vite-sanity.ts` busca o conteúdo publicado na hora do build (e a cada recarga no `npm run dev`). O que vier do Sanity substitui o que está no `site.ts`. Se o Sanity falhar durante o build, o build falha de propósito, para não publicar conteúdo antigo por cima do que o cliente editou.
+- **Abrir o painel:** `cd studio && npm run dev`, em http://localhost:3333.
+- **Fotos do Sanity:** no build, cada foto é baixada do Sanity (800 e 1600 px; 2400 px na foto principal) e publicada junto com o site em `/fotos/cms/`. O visitante nunca acessa o Sanity, então o tráfego fica na hospedagem e não gasta a cota mensal do Sanity. No `npm run dev` as fotos vêm direto do CDN do Sanity. O ponto de foco marcado no painel vira o `object-position`.
+- **Preencher o painel com o conteúdo do `site.ts`:** `cd studio && npx sanity exec scripts/seed.ts --with-user-token`. O comando só cria o que ainda não existe, sem sobrescrever edições. Os dados vêm de `studio/scripts/seed-dados.json`.
+- **Galeria:** precisa de exatamente 8 fotos, porque o mosaico depende disso. Com outra quantidade, o site usa a galeria do `site.ts`.
+- **Na Cloudflare:** defina as duas variáveis no build. No Sanity, crie um webhook que chame o deploy hook da Cloudflare Pages ao publicar.
+
 ## Onde editar
 
 | O quê | Arquivo |

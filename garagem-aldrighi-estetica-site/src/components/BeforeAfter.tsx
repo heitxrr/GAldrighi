@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight, ArrowsHorizontal, HandSwipeRight } from '@phosphor-icons/react'
 import { comparacoes, mensagens, negocio, servicos } from '../data/site'
 import { waLink } from '../lib/whatsapp'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { gsap, useGSAP } from '../lib/gsap'
 import { useReveal } from '../hooks/useReveal'
 import './BeforeAfter.css'
@@ -90,7 +90,7 @@ export function BeforeAfter() {
                   onClick={() => trocar(i)}
                 >
                   <img
-                    src={`${c.foto.src}-800.webp`}
+                    src={fotoUrl(c.foto.src, 800)}
                     alt=""
                     loading="lazy"
                     width={96}
@@ -136,7 +136,7 @@ export function BeforeAfter() {
               <img
                 key={`depois-${atual.id}`}
                 className="photo compare-after"
-                src={`${atual.foto.src}-1600.webp`}
+                src={fotoUrl(atual.foto.src, 1600)}
                 srcSet={srcSet(atual.foto.src)}
                 sizes="(min-width: 960px) 60vw, 92vw"
                 alt={atual.foto.alt}
@@ -148,7 +148,7 @@ export function BeforeAfter() {
                 <img
                   key={`antes-${atual.id}`}
                   className="photo"
-                  src={`${atual.antes.src}-1600.webp`}
+                  src={fotoUrl(atual.antes.src, 1600)}
                   srcSet={srcSet(atual.antes.src)}
                   sizes="(min-width: 960px) 60vw, 92vw"
                   alt=""

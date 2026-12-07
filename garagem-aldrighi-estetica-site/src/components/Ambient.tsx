@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import type { Foto } from '../data/site'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { gsap, useGSAP } from '../lib/gsap'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 import './Ambient.css'
@@ -33,7 +33,7 @@ export function Ambient({ foto }: { foto: Foto }) {
   return (
     <div className="ambient" ref={ref} aria-hidden="true">
       <img
-        src={`${foto.src}-800.webp`}
+        src={fotoUrl(foto.src, 800)}
         srcSet={srcSet(foto.src)}
         sizes="100vw"
         alt=""

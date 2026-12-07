@@ -2,24 +2,33 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ArrowDown, Flashlight, MapPin, Clock, ShieldCheck, Drop } from '@phosphor-icons/react'
 import { hero, mensagens, negocio } from '../data/site'
 import { waLink } from '../lib/whatsapp'
+import { fotoUrl, srcSet } from '../lib/img'
 import { scrollToId } from '../lib/scroll'
 import { gsap, useGSAP } from '../lib/gsap'
 import { prefersReducedMotion } from '../hooks/useReducedMotion'
 import './Hero.css'
+
+/** só fotos do painel definem o enquadramento; as locais seguem o CSS */
+const doCms = (src: string) => src.startsWith('https://')
+const posicaoCms = {
+  ...(doCms(hero.foto.src) && { '--hero-pos': hero.foto.pos }),
+  ...(doCms(hero.fotoRetrato.src) && { '--hero-pos-r': hero.fotoRetrato.pos }),
+} as React.CSSProperties
 
 function HeroPicture({ className, priority }: { className: string; priority?: boolean }) {
   return (
     <picture>
       <source
         media="(max-width: 759px)"
-        srcSet={`${hero.fotoRetrato.src}-800.webp 800w, ${hero.fotoRetrato.src}-1600.webp 1600w`}
+        srcSet={srcSet(hero.fotoRetrato.src)}
         sizes="100vw"
       />
       <img
         className={className}
-        src={`${hero.foto.src}-1600.webp`}
-        srcSet={`${hero.foto.src}-800.webp 800w, ${hero.foto.src}-1600.webp 1600w, ${hero.foto.src}-2400.webp 2400w`}
+        src={fotoUrl(hero.foto.src, 1600)}
+        srcSet={`${srcSet(hero.foto.src)}, ${fotoUrl(hero.foto.src, 2400)} 2400w`}
         sizes="100vw"
+        style={posicaoCms}
         alt={priority ? hero.foto.alt : ''}
         width={2400}
         height={1500}

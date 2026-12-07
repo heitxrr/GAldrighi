@@ -4,7 +4,7 @@ import { mensagens, pacotes, ambientes } from '../data/site'
 import { useQuote } from '../context/QuoteContext'
 import { waLink } from '../lib/whatsapp'
 import { moeda } from '../lib/format'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { useReveal } from '../hooks/useReveal'
 import { Ambient } from './Ambient'
 import './Packages.css'
@@ -39,7 +39,7 @@ export function Packages() {
               <div className="pk-photo">
                 <img
                   className="photo"
-                  src={`${p.foto.src}-800.webp`}
+                  src={fotoUrl(p.foto.src, 800)}
                   srcSet={srcSet(p.foto.src)}
                   sizes="(min-width: 960px) 36vw, 92vw"
                   alt={p.foto.alt}

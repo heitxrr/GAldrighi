@@ -4,7 +4,12 @@
  *
  * ATENÇÃO: os valores abaixo vieram do protótipo anterior, que os marcava como
  * ilustrativos. Confirme a tabela real com o cliente antes de publicar.
+ *
+ * Horários, serviços, pacotes, antes e depois, FAQ e fotos podem vir do Sanity (painel em studio/).
+ * Quando vêm, substituem os valores daqui; sem Sanity configurado, valem os daqui.
  */
+
+import cms from 'virtual:conteudo'
 
 export type Categoria = 'exterior' | 'interior' | 'protecao'
 
@@ -52,6 +57,18 @@ export interface Pacote {
   foto: Foto
 }
 
+export interface Comparacao {
+  id: string
+  /** nome curto da aba */
+  nome: string
+  /** id do serviço em `servicos` */
+  servico: string
+  titulo: string
+  texto: string
+  foto: Foto
+  antes: Foto
+}
+
 export interface Horario {
   dia: string
   /** 0 = domingo ... 6 = sábado */
@@ -59,6 +76,9 @@ export interface Horario {
   abre?: string
   fecha?: string
 }
+
+/** fotos editadas no painel (null quando o Sanity não está configurado) */
+const cf = cms?.fotos
 
 const f = (nome: string, alt: string, pos?: string): Foto => ({
   src: `/fotos/${nome}`,
@@ -84,13 +104,13 @@ export const negocio = {
   avaliacao: { nota: 4.6, total: 22 },
   garantiaMeses: 3,
   fuso: 'America/Sao_Paulo',
-  horarios: [
+  horarios: cms?.horarios ?? [
     { dia: 'Segunda a sexta', dias: [1, 2, 3, 4, 5], abre: '08:00', fecha: '18:00' },
     { dia: 'Sábado', dias: [6], abre: '08:00', fecha: '13:00' },
     { dia: 'Domingo', dias: [0] },
-  ] satisfies Horario[],
+  ] satisfies Horario[] as Horario[],
   /** true enquanto as fotos de "antes" forem simulações (geradas a partir da foto final) */
-  comparacoesSimuladas: true,
+  comparacoesSimuladas: cms?.comparacoes ? cms.comparacoes.some((c) => c.simulada) : true,
 }
 
 export const mensagens = {
@@ -116,8 +136,8 @@ export const hero = {
     'Lavagem detalhada, polimento, vitrificação e higienização interna com hora marcada em Jaguariúna. Cada etapa é conferida sob luz de inspeção antes da entrega.',
   dica: 'Passe o cursor sobre o carro',
   dicaToque: 'Toque e arraste sobre o carro',
-  foto: f('sedan-preto-estudio', 'Sedã preto em estúdio escuro, com a lateral marcada por uma faixa de luz', 'center 62%'),
-  fotoRetrato: f('carro-preto-garagem', 'Carro preto parado no box, sob luzes de LED no teto', 'center 70%'),
+  foto: cf?.heroFoto ?? f('sedan-preto-estudio', 'Sedã preto em estúdio escuro, com a lateral marcada por uma faixa de luz', 'center 62%'),
+  fotoRetrato: cf?.heroRetrato ?? f('carro-preto-garagem', 'Carro preto parado no box, sob luzes de LED no teto', 'center 70%'),
 }
 
 export const portes: Porte[] = [
@@ -134,7 +154,7 @@ export const categorias: { id: 'todos' | Categoria; nome: string }[] = [
   { id: 'protecao', nome: 'Proteção' },
 ]
 
-export const servicos: Servico[] = [
+export const servicos: Servico[] = cms?.servicos ?? [
   {
     id: 'lavagem',
     nome: 'Lavagem detalhada',
@@ -217,7 +237,7 @@ export const servicos: Servico[] = [
   },
 ]
 
-export const comparacoes = [
+const comparacoesPadrao: Comparacao[] = [
   {
     id: 'lavagem',
     nome: 'Lavagem',
@@ -247,7 +267,9 @@ export const comparacoes = [
   },
 ]
 
-export const pacotes: Pacote[] = [
+export const comparacoes: Comparacao[] = cms?.comparacoes ?? comparacoesPadrao
+
+export const pacotes: Pacote[] = cms?.pacotes ?? [
   {
     id: 'essencial',
     nome: 'Essencial',
@@ -286,29 +308,29 @@ export const diferenciais = [
     id: 'luz',
     nome: 'Luz de inspeção',
     texto: 'Cada etapa é conferida sob luz técnica. Risco que aparece é risco tratado.',
-    foto: f('sedan-preto-estudio', 'Faixa de luz do estúdio marcando a lateral de um sedã preto', 'center 60%'),
+    foto: cf?.fotoLuz ?? f('sedan-preto-estudio', 'Faixa de luz do estúdio marcando a lateral de um sedã preto', 'center 60%'),
   },
   {
     id: 'produtos',
     nome: 'Produtos profissionais',
     texto: 'O produto certo para cada material: pintura, couro, plástico, vidro e borracha.',
-    foto: f('rodas-escova', 'Mão com luva limpando o pneu com escova macia', 'center 40%'),
+    foto: cf?.fotoProdutos ?? f('rodas-escova', 'Mão com luva limpando o pneu com escova macia', 'center 40%'),
   },
   {
     id: 'hora',
     nome: 'Hora marcada',
     texto: 'Seu horário fica reservado. O carro recebe atenção do começo ao fim, sem fila.',
-    foto: f('lavagem-espuma-roda', 'Roda de carro esportivo coberta de espuma', 'center 50%'),
+    foto: cf?.fotoHora ?? f('lavagem-espuma-roda', 'Roda de carro esportivo coberta de espuma', 'center 50%'),
   },
   {
     id: 'garantia',
     nome: 'Garantia no serviço',
     texto: 'Até 3 meses de garantia, conforme o serviço contratado, com orientação de manutenção.',
-    foto: f('suv-espuma', 'SUV coberto de espuma no box de lavagem', 'center 45%'),
+    foto: cf?.fotoGarantia ?? f('suv-espuma', 'SUV coberto de espuma no box de lavagem', 'center 45%'),
   },
 ]
 
-export const galeria: (Foto & { legenda: string })[] = [
+export const galeria: (Foto & { legenda: string })[] = cf?.galeria ?? [
   { ...f('polimento-politriz', 'Politriz orbital polindo o capô de um carro azul', 'center 50%'), legenda: 'Polimento' },
   { ...f('lavagem-jato', 'Carro esportivo sendo enxaguado com jato de água', 'center 50%'), legenda: 'Lavagem detalhada' },
   { ...f('interior-bancos-pretos', 'Bancos de couro preto com costura em losango', 'center 50%'), legenda: 'Interior' },
@@ -321,13 +343,13 @@ export const galeria: (Foto & { legenda: string })[] = [
 
 /** Fotos de ambiente (fundo escuro do topo das seções sem foto própria). */
 export const ambientes = {
-  pacotes: f('carro-preto-garagem', '', 'center 22%'),
-  orcamento: f('lavagem-espuma-roda', '', '65% 45%'),
-  contato: f('picape-garagem', '', 'center 28%'),
+  pacotes: cf?.fundoPacotes ?? f('carro-preto-garagem', '', 'center 22%'),
+  orcamento: cf?.fundoOrcamento ?? f('lavagem-espuma-roda', '', '65% 45%'),
+  contato: cf?.fundoContato ?? f('picape-garagem', '', 'center 28%'),
 }
 
 export const finalCta = {
-  foto: f('lavagem-espuma-roda', 'Roda de esportivo preto coberta de espuma no box', 'center 55%'),
+  foto: cf?.chamadaFinal ?? f('lavagem-espuma-roda', 'Roda de esportivo preto coberta de espuma no box', 'center 55%'),
 }
 
 export const passos = [
@@ -337,7 +359,7 @@ export const passos = [
   { nome: 'Confira a entrega', texto: 'Você vê o resultado sob a luz e recebe as orientações para manter o brilho.' },
 ]
 
-export const faq = [
+export const faq: { p: string; r: string }[] = cms?.faq ?? [
   { p: 'Precisa agendar?', r: 'Sim. Trabalhamos com hora marcada para reservar o tempo que o seu carro precisa. O agendamento é feito pelo WhatsApp.' },
   { p: 'Quanto tempo o carro fica com vocês?', r: 'Depende do serviço e do estado do carro. Os tempos do site são estimativas; confirmamos o prazo antes de agendar.' },
   { p: 'O polimento tira todos os riscos?', r: 'Não. Riscos superficiais são corrigidos; riscos profundos, que passam do verniz, precisam de avaliação. Preservamos a espessura e a integridade do verniz.' },

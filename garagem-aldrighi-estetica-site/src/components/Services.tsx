@@ -4,7 +4,7 @@ import { categorias, mensagens, portes, servicos, type Categoria, type Servico }
 import { useQuote } from '../context/QuoteContext'
 import { waLink } from '../lib/whatsapp'
 import { horas, moeda } from '../lib/format'
-import { srcSet } from '../lib/img'
+import { fotoUrl, srcSet } from '../lib/img'
 import { useReveal } from '../hooks/useReveal'
 import './Services.css'
 
@@ -28,7 +28,7 @@ function ServicePhoto({ s, eager }: { s: Servico; eager?: boolean }) {
   return (
     <img
       className="photo"
-      src={`${s.foto.src}-800.webp`}
+      src={fotoUrl(s.foto.src, 800)}
       srcSet={srcSet(s.foto.src)}
       sizes="(min-width: 960px) 40vw, 92vw"
       alt={s.foto.alt}
