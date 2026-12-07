@@ -13,7 +13,9 @@ npm run preview   # serve o /dist localmente
 
 Para testar no celular sem publicar, use um túnel temporário: `cloudflared tunnel --url http://127.0.0.1:4173` (com o `npm run preview` rodando). O host `*.trycloudflare.com` já está liberado no `vite.config.ts`.
 
-O deploy pode ser feito em qualquer hospedagem estática (Vercel, Netlify, Cloudflare Pages). Não há backend.
+Publicado na Vercel em https://garagem-aldrighi-estetica-site.vercel.app (projeto `garagem-aldrighi-estetica-site`). Para republicar: `npx vercel deploy --prod`. Não há backend; qualquer hospedagem estática serve.
+
+Se o endereço mudar (domínio próprio), atualize as URLs absolutas no `index.html` (`og:image`, `og:url`, `canonical` e o `logo`/`url` do JSON-LD). Sem isso, a prévia do link no WhatsApp não aparece.
 
 ## Onde editar
 
