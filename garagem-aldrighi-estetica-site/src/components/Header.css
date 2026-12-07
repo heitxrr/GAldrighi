@@ -1,0 +1,230 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  isolation: isolate;
+}
+
+/* o fundo fica num pseudo-elemento: backdrop-filter no próprio header
+   viraria o bloco de contenção do menu móvel (position: fixed) */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: oklch(0.155 0.006 255 / 0.94);
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transition: opacity var(--d-slow) var(--ease-out);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  /* o blur resolve a leitura do menu sobre fotos; não é decorativo */
+  .header::before {
+    background: oklch(0.155 0.006 255 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+
+.header.is-solid::before {
+  opacity: 1;
+}
+
+.header.is-open::before {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+  height: 100%;
+}
+
+.header-logo {
+  display: inline-flex;
+  padding: 6px 0;
+}
+
+.header-nav {
+  display: none;
+  gap: 4px;
+}
+
+.header-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.header-nav a::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-slow) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .header-nav a:hover {
+    color: var(--fg);
+  }
+}
+
+.header-nav a[aria-current='location'] {
+  color: var(--fg);
+}
+.header-nav a[aria-current='location']::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.header-status {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-small);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.header-status.is-visible {
+  display: inline-flex;
+}
+
+/* ponto estático: a cor muda só quando o status muda */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex: none;
+}
+.header-status.is-open .status-dot {
+  background: var(--success);
+}
+.header-status.is-open {
+  color: var(--fg);
+}
+
+.header-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.header-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+}
+
+.header-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  background: var(--bg);
+  overflow-y: auto;
+  padding-block: var(--s-8) var(--s-12);
+}
+
+.mobile-menu nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: var(--s-12);
+}
+
+.mobile-menu li {
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu li a {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+}
+
+.mobile-menu-foot {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) li {
+    animation: menu-in var(--d-sheet) var(--ease-out) both;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 639px) {
+  .header-cta {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .header-nav {
+    display: flex;
+  }
+  .header-toggle {
+    display: none;
+  }
+  .mobile-menu {
+    display: none;
+  }
+}
+
+@media (min-width: 1360px) {
+  .header-status {
+    display: inline-flex;
+  }
+}

@@ -1,0 +1,49 @@
+/* Assinatura horizontal do conceito B (monograma GA): selo redondo + nome em
+   duas linhas, "ALDRIGHI" em laranja, "Estética automotiva" espaçada embaixo. */
+.wordmark {
+  --wm-icon: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--wm-icon) * 0.24);
+  line-height: 1;
+}
+.wordmark-icon {
+  width: var(--wm-icon);
+  height: var(--wm-icon);
+  flex: none;
+}
+.wordmark-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--wm-icon) * 0.1);
+}
+.wordmark-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: calc(var(--wm-icon) * 0.36);
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--fg);
+}
+.wordmark-accent {
+  color: var(--brand-orange);
+}
+.wordmark-sub {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: max(0.5625rem, calc(var(--wm-icon) * 0.155));
+  letter-spacing: 0.34em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wordmark-lg {
+  --wm-icon: clamp(4rem, 3rem + 2.4vw, 5.25rem);
+}
+@media (max-width: 380px) {
+  .wordmark { --wm-icon: 2.5rem; }
+}

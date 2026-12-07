@@ -1,0 +1,189 @@
+/* Seção clara: inversão desenhada, não automática */
+.paper {
+  --fg: var(--ink);
+  --muted: var(--ink-muted);
+  --border: var(--ink-border);
+  --accent: var(--accent-on-paper);
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent-on-paper);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.paper ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ink {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-border: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn-ink:hover {
+    --btn-bg: oklch(0.3 0.012 255);
+    --btn-border: oklch(0.3 0.012 255);
+  }
+}
+
+/* ---------- passos ---------- */
+
+.how-progress {
+  height: 2px;
+  background: var(--ink-border);
+  overflow: hidden;
+}
+
+.how-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.how-steps {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 760px) {
+  .how-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .how-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.how-step {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 28px 24px 32px 0;
+  border-bottom: 1px solid var(--ink-border);
+}
+
+@media (min-width: 1100px) {
+  .how-step {
+    border-bottom: 0;
+  }
+  .how-step + .how-step {
+    padding-left: 24px;
+    border-left: 1px solid var(--ink-border);
+  }
+}
+
+.how-n {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color var(--d-slow) var(--ease-out);
+}
+
+.how-step.is-lit .how-n {
+  color: var(--accent);
+}
+
+.how-step h3 {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+}
+
+.how-step p {
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  display: grid;
+  gap: var(--s-8);
+  margin-top: clamp(88px, 10vw, 160px);
+}
+
+@media (min-width: 960px) {
+  .faq {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .faq-side {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+
+.faq-side {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.faq-title {
+  font-size: var(--text-h1);
+}
+
+.faq-side p {
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.faq-list {
+  border-top: 1px solid var(--ink-border);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary svg {
+  flex: none;
+  transition: transform var(--d-normal) var(--ease-out);
+}
+
+.faq-list details[open] summary svg {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .faq-list summary:hover {
+    color: oklch(0.35 0.012 255);
+  }
+}
+
+.faq-list details p {
+  max-width: 62ch;
+  padding: 0 40px 24px 0;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details[open] p {
+    animation: panel-in var(--d-slow) var(--ease-out) both;
+  }
+}

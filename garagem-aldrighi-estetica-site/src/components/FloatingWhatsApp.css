@@ -1,0 +1,53 @@
+.fab {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: calc(clamp(16px, 2.4vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity var(--d-slow) var(--ease-out),
+    transform var(--d-slow) var(--ease-out),
+    background-color var(--d-fast) var(--ease-out);
+}
+
+.fab.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .fab:hover {
+    background: var(--accent-strong);
+  }
+}
+
+.fab:active {
+  transform: scale(0.97);
+}
+
+.fab:focus-visible {
+  border-radius: var(--r-pill);
+}
+
+@media (max-width: 639px) {
+  .fab {
+    width: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .fab-label {
+    display: none;
+  }
+}
